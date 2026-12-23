@@ -136,6 +136,61 @@ const category: Category = {
 )
 `,
     },
+    {
+      id: 'pdf-grid-lanes',
+      title: 'Grid lanes pages',
+      description:
+        'A tall waterfall of cards with display: grid-lanes. Open the PDF tab. HTML mode may differ without Grid Lanes.',
+      width: 794,
+      height: 1123,
+      renderType: 'pdf' as const,
+      code: `// Grid Lanes across pages. Cards pack into the shortest column.
+
+() => {
+  const cards = [
+    ['Dawn', 180], ['Harbor', 260], ['Ridge', 200], ['Glass', 140],
+    ['Field', 240], ['Ember', 160], ['Mist', 220], ['Coral', 120],
+    ['Drift', 280], ['Quarry', 190], ['Lumen', 210], ['Thorn', 150],
+    ['Vellum', 250], ['Ash', 170], ['Brine', 230], ['Cinder', 130],
+  ]
+  return (
+    <Document title="Lanes" lang="en">
+      <Page
+        size="A4"
+        style={{ padding: '32px 40px', fontFamily: 'Geist', color: '#1c1917', backgroundColor: '#f6f3ec' }}
+      >
+        <h1 style={{ margin: '0 0 16px', fontSize: 28, fontWeight: 700 }}>Field cards</h1>
+        <div
+          style={{
+            display: 'grid-lanes',
+            gridTemplateColumns: '1fr 1fr 1fr',
+            gap: 12,
+          }}
+        >
+          {cards.map(([title, height], i) => (
+            <div
+              key={title}
+              style={{
+                height,
+                borderRadius: 12,
+                padding: 16,
+                backgroundColor: i % 2 ? '#1c1917' : '#fff',
+                color: i % 2 ? '#f6f3ec' : '#1c1917',
+                fontSize: 16,
+                fontWeight: 700,
+                border: i % 2 ? 'none' : '1px solid #e7e5e4',
+              }}
+            >
+              {title}
+            </div>
+          ))}
+        </div>
+      </Page>
+    </Document>
+  )
+}
+`,
+    },
     cv,
     cvColumns,
     ...more,

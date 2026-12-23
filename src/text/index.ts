@@ -140,6 +140,7 @@ export default async function* buildTextNodes(
     locale,
     parent.style.display === 'flex' ||
       parent.style.display === 'grid' ||
+      parent.style.display === 'grid-lanes' ||
       parent.style.display === 'inline-flex' ||
       parent.style.display === 'inline-grid'
   )

@@ -118,7 +118,7 @@ function endPageValue(node: LayoutNode): string {
 function isLineContainer(node: LayoutNode) {
   if (node.table?.kind) return false
   const d = node.style.display
-  if (d === 'flex' || d === 'grid') return false
+  if (d === 'flex' || d === 'grid' || d === 'grid-lanes') return false
   return fragmentableKids(node).length === 0
 }
 
@@ -242,6 +242,7 @@ function isBlockContainer(node: LayoutNode) {
     d === 'block' ||
     d === 'flex' ||
     d === 'grid' ||
+    d === 'grid-lanes' ||
     d === 'flow-root' ||
     d === 'list-item' ||
     node.table?.kind === 'cell' ||
@@ -952,7 +953,8 @@ function expandClearOfFloats(root: LayoutNode) {
     const flexItem =
       !!node.parent &&
       (node.parent.style.display === 'flex' ||
-        node.parent.style.display === 'grid')
+        node.parent.style.display === 'grid' ||
+        node.parent.style.display === 'grid-lanes')
     if (
       auto &&
       !flexItem &&
