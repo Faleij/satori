@@ -417,9 +417,17 @@ function HTMLPreview({
 @font-face{font-family:Geist;font-weight:400;src:url('/geist-400-normal.ttf') format('truetype')}
 @font-face{font-family:Geist;font-weight:700;src:url('/geist-700-normal.ttf') format('truetype')}
 @font-face{font-family:'Geist Mono';font-weight:400;src:url('/geist-mono-400-normal.ttf') format('truetype')}
-html,body{height:100%;margin:0}:where([data-tw]){box-sizing:border-box;border-width:0;border-style:solid}body{tab-size:8;font-family:Geist,sans-serif;overflow:hidden;background:#fff}`,
+html,body{height:100%;margin:0}:where([data-tw]){box-sizing:border-box;border-width:0;border-style:solid}body{tab-size:8;font-family:Geist,sans-serif;overflow:hidden;background:#fff;position:relative}
+.satori-grid-lanes-html-note{display:none;position:absolute;z-index:10;left:8px;right:8px;top:8px;padding:8px 12px;border-radius:8px;background:#fff7ed;color:#9a3412;font:13px/1.4 Geist,sans-serif;border:1px solid #fdba74}
+@supports not (display: grid-lanes) {
+  body:has([style*="grid-lanes"]) .satori-grid-lanes-html-note{display:block}
+}`,
                 }}
               />
+              <div className='satori-grid-lanes-html-note'>
+                Grid Lanes is not supported by this browser. HTML mode may
+                differ from Satori.
+              </div>
               {Element ? <Element /> : null}
             </>,
             body
